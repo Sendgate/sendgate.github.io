@@ -1,8 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect x="8" y="8" width="496" height="496" rx="112" fill="#0b1220" stroke="#24314a" stroke-width="6"/>
-  <rect x="140" y="128" width="232" height="42" rx="21" fill="#38bdf8"/>
-  <rect x="140" y="128" width="42" height="264" rx="21" fill="#38bdf8"/>
-  <rect x="330" y="128" width="42" height="264" rx="21" fill="#38bdf8"/>
-  <polyline points="104,356 208,272 272,312 398,188" fill="none" stroke="#34d399" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-  <polygon points="398,158 398,230 336,188" fill="#34d399"/>
+<rect x="8" y="8" width="496" height="496" rx="112" fill="#0b1220" stroke="#24314a" stroke-width="6"/>
+<g fill="#38bdf8">
+<rect x="32" y="196" width="132" height="30" rx="15"/>
+<rect x="32" y="276" width="132" height="30" rx="15"/>
+<rect x="32" y="356" width="132" height="30" rx="15"/>
+<rect x="348" y="196" width="132" height="30" rx="15"/>
+<rect x="348" y="276" width="132" height="30" rx="15"/>
+<rect x="348" y="356" width="132" height="30" rx="15"/>
+<rect x="44" y="168" width="36" height="256" rx="16"/>
+<rect x="128" y="120" width="36" height="304" rx="16"/>
+<rect x="348" y="120" width="36" height="304" rx="16"/>
+<rect x="432" y="168" width="36" height="256" rx="16"/>
+</g>
+<line x1="186" y1="386" x2="326" y2="182" stroke="#34d399" stroke-width="28" stroke-linecap="round"/>
+<g fill="#34d399">
+<rect x="176" y="164" width="160" height="30" rx="15"/>
+<rect x="176" y="374" width="160" height="30" rx="15"/>
+<rect x="176" y="164" width="28" height="240" rx="14"/>
+<rect x="308" y="164" width="28" height="240" rx="14"/>
+</g>
+<circle cx="348" cy="256" r="15" fill="#e8eef7"/>
 </svg>
