@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sendgate – Prognosdashboard</title>
-<meta name="description" content="Sendgate – prognosdashboard med diagram och tabeller.">
+<title>Sendgate – Forecast Dashboard</title>
+<meta name="description" content="Sendgate – forecast dashboard with charts and tables.">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Sendgate – Prognosdashboard">
-<meta property="og:description" content="Prognosdashboard med diagram och tabeller.">
+<meta property="og:title" content="Sendgate – Forecast Dashboard">
+<meta property="og:description" content="Forecast dashboard with charts and tables.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.sendgate.com/">
 <meta property="og:image" content="https://www.sendgate.com/og-image.png">
@@ -36,34 +36,34 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
   <h1><img class="logo" src="/favicon.svg" alt="" aria-hidden="true">Sendgate</h1>
 
   <div class="filters">
-    <select id="symbol"><option value="">Alla symboler</option></select>
+    <select id="symbol"><option value="">All symbols</option></select>
     <select id="direction"><option value="">Long + Short</option><option>Long</option><option>Short</option></select>
   </div>
 
   <section class="kpis">
-    <div class="card kpi"><span>Aktiva prognoser</span><b id="kActive">–</b></div>
-    <div class="card kpi"><span>Träffsäkerhet</span><b id="kHit">–</b></div>
-    <div class="card kpi"><span>Totalt resultat (pips)</span><b id="kPips">–</b></div>
-    <div class="card kpi"><span>Avslutade</span><b id="kClosed">–</b></div>
+    <div class="card kpi"><span>Active forecasts</span><b id="kActive">–</b></div>
+    <div class="card kpi"><span>Hit rate</span><b id="kHit">–</b></div>
+    <div class="card kpi"><span>Total result (pips)</span><b id="kPips">–</b></div>
+    <div class="card kpi"><span>Closed</span><b id="kClosed">–</b></div>
   </section>
 
-  <section class="card"><h2>Kumulativt resultat (pips)</h2><canvas id="chart" width="1000" height="440"></canvas></section>
-  <section class="card"><h2>Träffsäkerhet per symbol</h2><div id="bars"></div></section>
-  <section class="card"><h2>Aktiva prognoser</h2><div class="wrap"><table id="active"></table></div></section>
-  <section class="card"><h2>Avslutade prognoser</h2><div class="wrap"><table id="closed"></table></div></section>
-  <footer><span id="updated">laddar…</span> · Prognoser är information, inte finansiell rådgivning.</footer>
+  <section class="card"><h2>Cumulative result (pips)</h2><canvas id="chart" width="1000" height="440"></canvas></section>
+  <section class="card"><h2>Hit rate by symbol</h2><div id="bars"></div></section>
+  <section class="card"><h2>Active forecasts</h2><div class="wrap"><table id="active"></table></div></section>
+  <section class="card"><h2>Closed forecasts</h2><div class="wrap"><table id="closed"></table></div></section>
+  <footer><span id="updated">loading…</span> · Forecasts are information, not financial advice.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 let all=[];
-const fmt=(v,d=4)=>v==null?"–":Number(v).toLocaleString("sv-SE",{minimumFractionDigits:0,maximumFractionDigits:d});
+const fmt=(v,d=4)=>v==null?"–":Number(v).toLocaleString("en-GB",{minimumFractionDigits:0,maximumFractionDigits:d});
 function table(el,rows,closed){
-  const head=closed?["Symbol","Riktning","Skapad","Måldatum","Ingång","Mål","Resultat","Träff"]
-                   :["Symbol","Riktning","Skapad","Måldatum","Ingång","Mål","Stop-loss","Konfidens"];
+  const head=closed?["Symbol","Direction","Created","Target date","Entry","Target","Result","Hit"]
+                   :["Symbol","Direction","Created","Target date","Entry","Target","Stop-loss","Confidence"];
   el.innerHTML="<tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr>"+rows.map(r=>closed
-    ?`<tr><td>${r.symbol}</td><td>${r.direction}</td><td>${r.createdAt}</td><td>${r.targetDate}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Ja":"Nej"}</td></tr>`
+    ?`<tr><td>${r.symbol}</td><td>${r.direction}</td><td>${r.createdAt}</td><td>${r.targetDate}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Yes":"No"}</td></tr>`
     :`<tr><td>${r.symbol}</td><td>${r.direction}</td><td>${r.createdAt}</td><td>${r.targetDate}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td>${fmt(r.stopLoss)}</td><td>${r.confidence??"–"} %</td></tr>`
-  ).join("")||`<tr><td colspan="${head.length}">Inga prognoser för filtret.</td></tr>`;
+  ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
 }
 function chart(rows){
   const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
@@ -80,7 +80,7 @@ function chart(rows){
 function render(){
   const s=$("symbol").value,d=$("direction").value;
   const rows=all.filter(r=>(!s||r.symbol===s)&&(!d||r.direction===d));
-  const active=rows.filter(r=>r.status==="Aktiv"),closed=rows.filter(r=>r.status!=="Aktiv");
+  const active=rows.filter(r=>(r.status==="Active"||r.status==="Aktiv")),closed=rows.filter(r=>(r.status!=="Active"&&r.status!=="Aktiv"));
   const hits=closed.filter(r=>r.hit).length;
   $("kActive").textContent=active.length;
   $("kClosed").textContent=closed.length;
@@ -92,16 +92,16 @@ function render(){
   $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
     const p=Math.round(v.h/v.n*100);
     return `<div class="bar-row"><span>${sym}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p} %</span></div>`;
-  }).join("")||"<p>Inga avslutade prognoser ännu.</p>";
+  }).join("")||"<p>No closed forecasts yet.</p>";
 }
 fetch("forecasts.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
  .then(data=>{
    all=data.forecasts||[];
-   $("updated").textContent="uppdaterad "+new Date(data.generatedAt).toLocaleString("sv-SE");
+   $("updated").textContent="updated "+new Date(data.generatedAt).toLocaleString("en-GB");
    [...new Set(all.map(r=>r.symbol))].sort().forEach(s=>{
      const o=document.createElement("option");o.textContent=s;$("symbol").append(o);});
    render();
- }).catch(()=>{$("updated").textContent="kunde inte läsa prognosdata";});
+ }).catch(()=>{$("updated").textContent="could not load forecast data";});
 $("symbol").onchange=render;$("direction").onchange=render;
 </script>
 </body>
