@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:#0b1220;--card:#131c2e;--text:#e8eef7;--muted:#93a4bb;--accent:#38bdf8;--good:#34d399;--bad:#f87171;--line:#24314a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
 main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}h1{margin:0 0 4px;font-size:clamp(26px,4vw,40px);display:flex;align-items:center;gap:12px}.logo{width:1.15em;height:1.15em;border-radius:22%}h2{font-size:18px;margin:0 0 14px}
-.sub{color:var(--muted);margin:0 0 22px}.badge{display:inline-block;padding:2px 10px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:12px;margin-left:8px;vertical-align:middle}
+.sub{color:var(--muted);margin:0 0 22px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
 .kpi b{display:block;font-size:30px;margin-top:4px}.kpi span{color:var(--muted);font-size:13px}
@@ -33,7 +33,7 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
 </head>
 <body>
 <main>
-  <h1><img class="logo" src="/favicon.svg" alt="" aria-hidden="true">Sendgate<span class="badge" id="badge">exempeldata</span></h1>
+  <h1><img class="logo" src="/favicon.svg" alt="" aria-hidden="true">Sendgate</h1>
   <p class="sub"><span id="updated">laddar…</span></p>
 
   <div class="filters">
@@ -99,7 +99,6 @@ fetch("forecasts.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}
  .then(data=>{
    all=data.forecasts||[];
    $("updated").textContent="uppdaterad "+new Date(data.generatedAt).toLocaleString("sv-SE");
-   if(!/exempel/i.test(data.note||""))$("badge").remove();
    [...new Set(all.map(r=>r.symbol))].sort().forEach(s=>{
      const o=document.createElement("option");o.textContent=s;$("symbol").append(o);});
    render();
