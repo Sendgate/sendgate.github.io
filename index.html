@@ -85,7 +85,8 @@ function chart(rows){
 function render(){
   const s=$("symbol").value,d=$("direction").value;
   const rows=all.filter(r=>(!s||r.symbol===s)&&(!d||r.direction===d));
-  const active=rows.filter(r=>(r.status==="Active"||r.status==="Aktiv")),closed=rows.filter(r=>(r.status!=="Active"&&r.status!=="Aktiv"));
+  const bySymbol=(a,b)=>a.symbol.localeCompare(b.symbol);
+  const active=rows.filter(r=>(r.status==="Active"||r.status==="Aktiv")).sort(bySymbol),closed=rows.filter(r=>(r.status!=="Active"&&r.status!=="Aktiv")).sort(bySymbol);
   const hits=closed.filter(r=>r.hit).length;
   $("kActive").textContent=active.length;
   $("kClosed").textContent=closed.length;
