@@ -68,14 +68,20 @@ const targetPipsValue=r=>{
   return Math.round((r.targetPrice-r.entryPrice)/pip*(r.direction==="Short"?-1:1));
 };
 const targetPips=r=>{const pips=targetPipsValue(r);return pips==null?"–":(pips>0?"+":"")+fmt(pips,0)};
+const stopLossPipsValue=r=>{
+  if(r.entryPrice==null||r.stopLoss==null)return null;
+  const pip=String(r.symbol).endsWith("/JPY")?0.01:0.0001;
+  return Math.round((r.stopLoss-r.entryPrice)/pip*(r.direction==="Short"?-1:1));
+};
+const stopLossPips=r=>{const pips=stopLossPipsValue(r);return pips==null?"–":(pips>0?"+":"")+fmt(pips,0)};
 const sortState={active:{key:"symbol",dir:1},closed:{key:"symbol",dir:1}};
 function table(el,rows,closed){
   const head=closed?["Symbol","Direction","Created","Target date","Entry","Target (pips)","Result","Hit"]
-                   :["Symbol","Direction","Created","Target date","Entry","Target (pips)","Stop-loss","Confidence"];
+                   :["Symbol","Direction","Created","Target date","Entry","Target (pips)","Stop-loss (pips)","Confidence"];
   const keys=closed?["symbol","direction","createdAt","targetDate","entryPrice","targetPips","resultPips","hit"]
-                   :["symbol","direction","createdAt","targetDate","entryPrice","targetPips","stopLoss","confidence"];
+                   :["symbol","direction","createdAt","targetDate","entryPrice","targetPips","stopLossPips","confidence"];
   const state=sortState[el.id];
-  const value=(r,key)=>key==="targetPips"?targetPipsValue(r):key==="hit"?(r.hit?1:0):r[key];
+  const value=(r,key)=>key==="targetPips"?targetPipsValue(r):key==="stopLossPips"?stopLossPipsValue(r):key==="hit"?(r.hit?1:0):r[key];
   rows=[...rows].sort((a,b)=>{
     const va=value(a,state.key),vb=value(b,state.key);
     if(va==null&&vb==null)return 0;
@@ -85,7 +91,7 @@ function table(el,rows,closed){
   });
   const body=rows.map(r=>closed
     ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Yes":"No"}</td></tr>`
-    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${fmt(r.stopLoss)}</td><td>${r.confidence??"–"} %</td></tr>`
+    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td>${r.confidence??"–"} %</td></tr>`
   ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
   el.innerHTML="<tr>"+head.map((h,i)=>{
     const sorted=state.key===keys[i];
