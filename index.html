@@ -60,13 +60,15 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
 const $=id=>document.getElementById(id);
 let all=[];
 const fmt=(v,d=4)=>v==null?"–":Number(v).toLocaleString("en-GB",{minimumFractionDigits:0,maximumFractionDigits:d});
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function table(el,rows,closed){
   const head=closed?["Symbol","Direction","Created","Target date","Entry","Target","Result","Hit"]
                    :["Symbol","Direction","Created","Target date","Entry","Target","Stop-loss","Confidence"];
-  el.innerHTML="<tr>"+head.map(h=>`<th>${h}</th>`).join("")+"</tr>"+rows.map(r=>closed
-    ?`<tr><td>${r.symbol}</td><td>${r.direction}</td><td>${r.createdAt}</td><td>${r.targetDate}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Yes":"No"}</td></tr>`
-    :`<tr><td>${r.symbol}</td><td>${r.direction}</td><td>${r.createdAt}</td><td>${r.targetDate}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td>${fmt(r.stopLoss)}</td><td>${r.confidence??"–"} %</td></tr>`
+  const body=rows.map(r=>closed
+    ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Yes":"No"}</td></tr>`
+    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${fmt(r.targetPrice)}</td><td>${fmt(r.stopLoss)}</td><td>${r.confidence??"–"} %</td></tr>`
   ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
+  el.innerHTML="<tr>"+head.map(h=>`<th scope="col">${h}</th>`).join("")+"</tr>"+body;
 }
 function chart(rows){
   const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
@@ -94,7 +96,7 @@ function render(){
   const by={};closed.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
   $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
     const p=Math.round(v.h/v.n*100);
-    return `<div class="bar-row"><span>${sym}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p} %</span></div>`;
+    return `<div class="bar-row"><span>${esc(sym)}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p} %</span></div>`;
   }).join("")||"<p>No closed forecasts yet.</p>";
 }
 fetch("forecasts.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
