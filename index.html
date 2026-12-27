@@ -91,7 +91,7 @@ function table(el,rows,closed){
   });
   const body=rows.map(r=>closed
     ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Yes":"No"}</td></tr>`
-    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td>${r.confidence??"–"} %</td></tr>`
+    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td>${r.confidence==null?"–":esc(r.confidence)+" %"}</td></tr>`
   ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
   el.innerHTML="<tr>"+head.map((h,i)=>{
     const sorted=state.key===keys[i];
@@ -105,7 +105,7 @@ function table(el,rows,closed){
 }
 function chart(rows){
   const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
-  const pts=[];let sum=0;rows.filter(r=>r.resultPips!=null).sort((a,b)=>a.targetDate.localeCompare(b.targetDate))
+  const pts=[];let sum=0;rows.filter(r=>r.resultPips!=null).sort((a,b)=>String(a.targetDate??"").localeCompare(String(b.targetDate??"")))
     .forEach(r=>{sum+=r.resultPips;pts.push(sum)});
   if(!pts.length)return;
   const min=Math.min(0,...pts),max=Math.max(0,...pts),pad=40,W=c.width-2*pad,H=c.height-2*pad;
@@ -136,7 +136,7 @@ function render(){
 fetch("forecasts.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
  .then(data=>{
    all=data.forecasts||[];
-   $("updated").textContent="updated "+new Date(data.generatedAt).toLocaleString("en-GB");
+   const upd=new Date(data.generatedAt);$("updated").textContent=isNaN(upd)?"updated –":"updated "+upd.toLocaleString("en-GB");
    [...new Set(all.map(r=>r.symbol))].sort().forEach(s=>{
      const o=document.createElement("option");o.textContent=s;$("symbol").append(o);});
    render();
