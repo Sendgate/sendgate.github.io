@@ -81,7 +81,7 @@ function table(el,rows,closed){
   const keys=closed?["symbol","direction","createdAt","targetDate","entryPrice","targetPips","resultPips","hit"]
                    :["symbol","direction","createdAt","targetDate","entryPrice","targetPips","stopLossPips","confidence"];
   const state=sortState[el.id];
-  const value=(r,key)=>key==="targetPips"?targetPipsValue(r):key==="stopLossPips"?stopLossPipsValue(r):key==="hit"?(r.hit?1:0):r[key];
+  const value=(r,key)=>key==="targetPips"?targetPipsValue(r):key==="stopLossPips"?stopLossPipsValue(r):key==="hit"?(r.hit==null?null:r.hit?1:0):r[key];
   rows=[...rows].sort((a,b)=>{
     const va=value(a,state.key),vb=value(b,state.key);
     if(va==null&&vb==null)return 0;
@@ -90,7 +90,7 @@ function table(el,rows,closed){
     return (typeof va==="number"&&typeof vb==="number"?va-vb:String(va).localeCompare(String(vb)))*state.dir;
   });
   const body=rows.map(r=>closed
-    ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit?"Yes":"No"}</td></tr>`
+    ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${r.resultPips==null?"":r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit==null?"–":r.hit?"Yes":"No"}</td></tr>`
     :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td>${r.confidence==null?"–":esc(r.confidence)+" %"}</td></tr>`
   ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
   el.innerHTML="<tr>"+head.map((h,i)=>{
@@ -120,14 +120,14 @@ function render(){
   const rows=all.filter(r=>(!s||r.symbol===s)&&(!d||r.direction===d));
   const bySymbol=(a,b)=>a.symbol.localeCompare(b.symbol);
   const active=rows.filter(r=>(r.status==="Active"||r.status==="Aktiv")).sort(bySymbol),closed=rows.filter(r=>(r.status!=="Active"&&r.status!=="Aktiv")).sort(bySymbol);
-  const hits=closed.filter(r=>r.hit).length;
+  const scored=closed.filter(r=>r.hit!=null),hits=scored.filter(r=>r.hit).length;
   $("kActive").textContent=active.length;
   $("kClosed").textContent=closed.length;
-  $("kHit").textContent=closed.length?Math.round(hits/closed.length*100)+" %":"–";
+  $("kHit").textContent=scored.length?Math.round(hits/scored.length*100)+" %":"–";
   const pips=closed.reduce((a,r)=>a+(r.resultPips||0),0);
   $("kPips").textContent=(pips>0?"+":"")+fmt(pips,0);
   table($("active"),active,false);table($("closed"),closed,true);chart(rows);
-  const by={};closed.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
+  const by={};scored.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
   $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
     const p=Math.round(v.h/v.n*100);
     return `<div class="bar-row"><span>${esc(sym)}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p} %</span></div>`;
