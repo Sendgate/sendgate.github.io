@@ -53,6 +53,7 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
 
   <section class="card"><h2>Cumulative result (pips)</h2><canvas id="chart" width="1000" height="440" role="img" aria-label="Line chart of cumulative result in pips"></canvas></section>
   <section class="card"><h2>Hit rate by symbol</h2><div id="bars"></div></section>
+  <section class="card"><h2>COT positioning (non-commercial)</h2><p class="sub" id="cotMeta">loading…</p><div class="wrap"><table id="cot"></table></div></section>
   <section class="card"><h2>Active forecasts</h2><div class="wrap"><table id="active"></table></div></section>
   <section class="card"><h2>Closed forecasts</h2><div class="wrap"><table id="closed"></table></div></section>
   <footer><span id="updated">loading…</span> · Forecasts are information, not financial advice.</footer>
@@ -142,6 +143,16 @@ fetch("forecasts.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}
      const o=document.createElement("option");o.textContent=s;$("symbol").append(o);});
    render();
  }).catch(()=>{$("updated").textContent="could not load forecast data";});
+
+fetch("cot.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
+ .then(data=>{
+   const rows=data.currencies||[];
+   $("cotMeta").textContent="Positions as of "+(data.asOf||"–")+", change since "+(data.previousDate||"–")+". Source: "+(data.source||"CFTC via Tradingster")+". USD is the dollar index.";
+   const signed=(v,d=0)=>v==null?"–":(v>0?"+":"")+fmt(v,d);
+   const cls=v=>v==null?"":v>=0?"pos":"neg";
+   $("cot").innerHTML="<tr><th scope=\"col\">Currency</th><th scope=\"col\">Net position</th><th scope=\"col\">Change</th><th scope=\"col\">Net % of open interest</th><th scope=\"col\">Long</th><th scope=\"col\">Short</th></tr>"
+     +rows.map(r=>`<tr><td>${esc(r.currency)}</td><td class="${cls(r.net)}">${signed(r.net)}</td><td class="${cls(r.netChange)}">${signed(r.netChange)}</td><td class="${cls(r.netPercentOfOpenInterest)}">${signed(r.netPercentOfOpenInterest,1)} %</td><td>${fmt(r.long,0)}</td><td>${fmt(r.short,0)}</td></tr>`).join("");
+ }).catch(()=>{$("cotMeta").textContent="could not load COT data";});
 $("symbol").onchange=render;$("direction").onchange=render;
 </script>
 </body>

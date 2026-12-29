@@ -1,0 +1,87 @@
+{
+  "asOf": "2026-12-21",
+  "previousDate": "2026-12-16",
+  "source": "CFTC legacy futures-only via Tradingster",
+  "currencies": [
+    {
+      "currency": "EUR",
+      "code": "099741",
+      "long": 219442,
+      "short": 302521,
+      "net": -83079,
+      "netChange": -2785,
+      "openInterest": 849851,
+      "netPercentOfOpenInterest": -9.8
+    },
+    {
+      "currency": "USD",
+      "code": "098662",
+      "long": 32635,
+      "short": 14264,
+      "net": 18371,
+      "netChange": 754,
+      "openInterest": 50343,
+      "netPercentOfOpenInterest": 36.5
+    },
+    {
+      "currency": "GBP",
+      "code": "096742",
+      "long": 92699,
+      "short": 113637,
+      "net": -20938,
+      "netChange": -10833,
+      "openInterest": 253724,
+      "netPercentOfOpenInterest": -8.3
+    },
+    {
+      "currency": "JPY",
+      "code": "097741",
+      "long": 162988,
+      "short": 145476,
+      "net": 17512,
+      "netChange": 12688,
+      "openInterest": 371632,
+      "netPercentOfOpenInterest": 4.7
+    },
+    {
+      "currency": "CHF",
+      "code": "092741",
+      "long": 10638,
+      "short": 32216,
+      "net": -21578,
+      "netChange": -738,
+      "openInterest": 101003,
+      "netPercentOfOpenInterest": -21.4
+    },
+    {
+      "currency": "CAD",
+      "code": "090741",
+      "long": 41721,
+      "short": 180405,
+      "net": -138684,
+      "netChange": -12595,
+      "openInterest": 315292,
+      "netPercentOfOpenInterest": -44.0
+    },
+    {
+      "currency": "AUD",
+      "code": "232741",
+      "long": 61100,
+      "short": 160627,
+      "net": -99527,
+      "netChange": -11076,
+      "openInterest": 301376,
+      "netPercentOfOpenInterest": -33.0
+    },
+    {
+      "currency": "NZD",
+      "code": "112741",
+      "long": 24425,
+      "short": 69446,
+      "net": -45021,
+      "netChange": 890,
+      "openInterest": 129374,
+      "netPercentOfOpenInterest": -34.8
+    }
+  ]
+}
