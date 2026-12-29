@@ -27,7 +27,7 @@ main{max-width:1100px;margin:0 auto;padding:28px 18px 48px}h1{margin:0 0 18px;fo
 .kpi b{display:block;font-size:30px;margin-top:4px}.kpi span{color:var(--muted);font-size:13px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--muted);font-weight:600}.wrap{overflow-x:auto}.pos{color:var(--good)}.neg{color:var(--bad)}
+th{color:var(--muted);font-weight:600}.wrap{overflow-x:auto}.pos{color:var(--good)}.neg{color:var(--bad)}.badge{background:var(--good);color:#06281c;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;margin-left:8px;vertical-align:middle}
 th button{background:none;border:0;color:inherit;font:inherit;font-weight:600;padding:0;cursor:pointer}th button:hover{color:var(--text)}
 .bar-row{display:grid;grid-template-columns:90px 1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
@@ -62,6 +62,7 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
 const $=id=>document.getElementById(id);
 let all=[];
 let cotByCurrency={};
+let topCotSymbol=null;
 const fmt=(v,d=4)=>v==null?"–":Number(v).toLocaleString("en-GB",{minimumFractionDigits:0,maximumFractionDigits:d});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const targetPipsValue=r=>{
@@ -101,7 +102,7 @@ function table(el,rows,closed){
   });
   const body=rows.map(r=>closed
     ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td class="${r.resultPips==null?"":r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit==null?"–":r.hit?"Yes":"No"}</td></tr>`
-    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td>${r.confidence==null?"–":esc(r.confidence)+" %"}</td></tr>`
+    :`<tr><td>${esc(r.symbol)}${r.symbol===topCotSymbol?'<span class="badge">Top COT</span>':""}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td>${r.confidence==null?"–":esc(r.confidence)+" %"}</td></tr>`
   ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
   el.innerHTML="<tr>"+head.map((h,i)=>{
     const sorted=state.key===keys[i];
@@ -137,6 +138,7 @@ function render(){
   const withResult=closed.filter(r=>r.resultPips!=null);
   const pips=withResult.reduce((a,r)=>a+r.resultPips,0);
   $("kPips").textContent=withResult.length?(pips>0?"+":"")+fmt(pips,0):"–";
+  topCotSymbol=active.reduce((best,r)=>{const v=cotPairValue(r);return v!=null&&(best==null||Math.abs(v)>Math.abs(cotPairValue(best)))?r:best},null)?.symbol??null;
   table($("active"),active,false);table($("closed"),closed,true);chart(closed);
   const by={};scored.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
   $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
