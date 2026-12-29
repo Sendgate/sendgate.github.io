@@ -124,9 +124,10 @@ function render(){
   $("kActive").textContent=active.length;
   $("kClosed").textContent=closed.length;
   $("kHit").textContent=scored.length?Math.round(hits/scored.length*100)+" %":"–";
-  const pips=closed.reduce((a,r)=>a+(r.resultPips||0),0);
-  $("kPips").textContent=(pips>0?"+":"")+fmt(pips,0);
-  table($("active"),active,false);table($("closed"),closed,true);chart(rows);
+  const withResult=closed.filter(r=>r.resultPips!=null);
+  const pips=withResult.reduce((a,r)=>a+r.resultPips,0);
+  $("kPips").textContent=withResult.length?(pips>0?"+":"")+fmt(pips,0):"–";
+  table($("active"),active,false);table($("closed"),closed,true);chart(closed);
   const by={};scored.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
   $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
     const p=Math.round(v.h/v.n*100);
