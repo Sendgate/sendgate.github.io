@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-29T17:00:00+01:00",
-  "note": "COT-based direction forecasts, positions as of 2026-12-21",
+  "note": "COT-based direction forecasts, positions as of 2026-12-21; confidence cross-checked against bank analyst consensus 2026-12-29",
   "forecasts": [
     {
       "id": "cot-2026-12-21-AUDCAD",
@@ -11,7 +11,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 61,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -25,7 +25,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 61,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -39,7 +39,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 49,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -53,7 +53,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 39,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -67,7 +67,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 58,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -81,7 +81,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 65,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -95,7 +95,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 73,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -109,7 +109,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 46,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -123,7 +123,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 45,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -137,7 +137,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 68,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -151,7 +151,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 41,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -165,7 +165,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 50,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -179,7 +179,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 54,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -193,7 +193,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 46,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -207,7 +207,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 52,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -221,7 +221,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 45,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -235,7 +235,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 69,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -249,7 +249,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 42,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -263,7 +263,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 54,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -277,7 +277,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 46,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -291,7 +291,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 51,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -305,7 +305,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 61,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -319,7 +319,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 54,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -333,7 +333,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 50,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -347,7 +347,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 58,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -361,7 +361,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 58,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -375,7 +375,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 55,
       "status": "Active",
       "resultPips": null,
       "hit": null
@@ -389,7 +389,7 @@
       "entryPrice": null,
       "targetPrice": null,
       "stopLoss": null,
-      "confidence": null,
+      "confidence": 48,
       "status": "Active",
       "resultPips": null,
       "hit": null
