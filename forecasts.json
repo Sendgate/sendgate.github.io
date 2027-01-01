@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-31T08:35:00+01:00",
-  "note": "COT-based direction forecasts, positions as of 2026-12-28, confidence from source check against bank analyst consensus, news and calendar",
+  "note": "COT-based direction forecasts, positions as of 2026-12-28, confidence from source check against bank analyst consensus, news and calendar Score: revised weekly score tested 2027-01-01 (base 50, DiffChanges momentum against COT level +4/with -4, technical extreme with forecast +4/against -6, strong positioning up to -5).",
   "forecasts": [
     {
       "id": "cot-2026-12-28-AUDCAD",
@@ -14,7 +14,9 @@
       "confidence": 61,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 45,
+      "rsi": 42.7
     },
     {
       "id": "cot-2026-12-28-AUDCHF",
@@ -28,7 +30,9 @@
       "confidence": 62,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 45,
+      "rsi": 58.6
     },
     {
       "id": "cot-2026-12-28-AUDJPY",
@@ -42,7 +46,9 @@
       "confidence": 48,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 51,
+      "rsi": 47.0
     },
     {
       "id": "cot-2026-12-28-AUDNZD",
@@ -56,7 +62,9 @@
       "confidence": 58,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 46,
+      "rsi": 54.6
     },
     {
       "id": "cot-2026-12-28-AUDUSD",
@@ -70,7 +78,9 @@
       "confidence": 58,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 49,
+      "rsi": 36.7
     },
     {
       "id": "cot-2026-12-28-CADCHF",
@@ -84,7 +94,9 @@
       "confidence": 65,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 44,
+      "rsi": 68.3
     },
     {
       "id": "cot-2026-12-28-CADJPY",
@@ -98,7 +110,9 @@
       "confidence": 71,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 50,
+      "rsi": 51.0
     },
     {
       "id": "cot-2026-12-28-CHFJPY",
@@ -112,7 +126,9 @@
       "confidence": 44,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 52,
+      "rsi": 38.5
     },
     {
       "id": "cot-2026-12-28-EURAUD",
@@ -126,7 +142,9 @@
       "confidence": 57,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 52,
+      "rsi": 38.3
     },
     {
       "id": "cot-2026-12-28-EURCAD",
@@ -140,7 +158,9 @@
       "confidence": 68,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 47,
+      "rsi": 26.4
     },
     {
       "id": "cot-2026-12-28-EURCHF",
@@ -154,7 +174,9 @@
       "confidence": 41,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 53,
+      "rsi": 42.1
     },
     {
       "id": "cot-2026-12-28-EURGBP",
@@ -168,7 +190,9 @@
       "confidence": 52,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 45,
+      "rsi": 38.0
     },
     {
       "id": "cot-2026-12-28-EURJPY",
@@ -182,7 +206,9 @@
       "confidence": 41,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 53,
+      "rsi": 34.7
     },
     {
       "id": "cot-2026-12-28-EURNZD",
@@ -196,7 +222,9 @@
       "confidence": 45,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 52,
+      "rsi": 35.6
     },
     {
       "id": "cot-2026-12-28-EURUSD",
@@ -210,7 +238,9 @@
       "confidence": 52,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 43,
+      "rsi": 25.8
     },
     {
       "id": "cot-2026-12-28-GBPAUD",
@@ -224,7 +254,9 @@
       "confidence": 59,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 43,
+      "rsi": 43.6
     },
     {
       "id": "cot-2026-12-28-GBPCAD",
@@ -238,7 +270,9 @@
       "confidence": 70,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 42,
+      "rsi": 30.6
     },
     {
       "id": "cot-2026-12-28-GBPCHF",
@@ -252,7 +286,9 @@
       "confidence": 43,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 44,
+      "rsi": 54.4
     },
     {
       "id": "cot-2026-12-28-GBPJPY",
@@ -266,7 +302,9 @@
       "confidence": 39,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 54,
+      "rsi": 38.7
     },
     {
       "id": "cot-2026-12-28-GBPNZD",
@@ -280,7 +318,9 @@
       "confidence": 47,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 43,
+      "rsi": 48.0
     },
     {
       "id": "cot-2026-12-28-GBPUSD",
@@ -294,7 +334,9 @@
       "confidence": 50,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 44,
+      "rsi": 25.1
     },
     {
       "id": "cot-2026-12-28-NZDCAD",
@@ -308,7 +350,9 @@
       "confidence": 61,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 45,
+      "rsi": 39.0
     },
     {
       "id": "cot-2026-12-28-NZDCHF",
@@ -322,7 +366,9 @@
       "confidence": 62,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 45,
+      "rsi": 56.4
     },
     {
       "id": "cot-2026-12-28-NZDJPY",
@@ -336,7 +382,9 @@
       "confidence": 48,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 51,
+      "rsi": 43.6
     },
     {
       "id": "cot-2026-12-28-NZDUSD",
@@ -350,7 +398,9 @@
       "confidence": 58,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 49,
+      "rsi": 35.5
     },
     {
       "id": "cot-2026-12-28-USDCAD",
@@ -364,7 +414,9 @@
       "confidence": 58,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 49,
+      "rsi": 64.1
     },
     {
       "id": "cot-2026-12-28-USDCHF",
@@ -378,7 +430,9 @@
       "confidence": 55,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 43,
+      "rsi": 70.2
     },
     {
       "id": "cot-2026-12-28-USDJPY",
@@ -392,7 +446,9 @@
       "confidence": 49,
       "status": "Active",
       "resultPips": null,
-      "hit": null
+      "hit": null,
+      "score": 42,
+      "rsi": 67.7
     }
   ]
 }
