@@ -104,10 +104,10 @@ const momentumPairValue=r=>{
 const momentumPair=r=>{const v=momentumPairValue(r);return v==null?"–":(v>0?"+":"")+fmt(v,1)};
 const sortState={active:{key:"symbol",dir:1},closed:{key:"symbol",dir:1}};
 function table(el,rows,closed){
-  const head=closed?["Symbol","Direction","Created","Target date","Entry","Target (pips)","COT","Momentum (pp)","Result","Hit"]
-                   :["Symbol","Direction","Created","Target date","Entry","Target (pips)","Stop-loss (pips)","COT","Momentum (pp)","Confidence","Score"];
-  const keys=closed?["symbol","direction","createdAt","targetDate","entryPrice","targetPips","cotPair","momentumPair","resultPips","hit"]
-                   :["symbol","direction","createdAt","targetDate","entryPrice","targetPips","stopLossPips","cotPair","momentumPair","confidence","score"];
+  const head=closed?["Symbol","Direction","Created","Entry","Target (pips)","COT","Momentum (pp)","Result","Hit"]
+                   :["Symbol","Direction","Created","Entry","Target (pips)","Stop-loss (pips)","COT","Momentum (pp)","Confidence","Score"];
+  const keys=closed?["symbol","direction","createdAt","entryPrice","targetPips","cotPair","momentumPair","resultPips","hit"]
+                   :["symbol","direction","createdAt","entryPrice","targetPips","stopLossPips","cotPair","momentumPair","confidence","score"];
   const state=sortState[el.id];
   const value=(r,key)=>key==="targetPips"?targetPipsValue(r):key==="stopLossPips"?stopLossPipsValue(r):key==="hit"?(r.hit==null?null:r.hit?1:0):key==="cotPair"?cotPairValue(r):key==="momentumPair"?momentumPairValue(r):r[key];
   rows=[...rows].sort((a,b)=>{
@@ -118,8 +118,8 @@ function table(el,rows,closed){
     return (typeof va==="number"&&typeof vb==="number"?va-vb:String(va).localeCompare(String(vb)))*state.dir;
   });
   const body=rows.map(r=>closed
-    ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td class="${momentumPairValue(r)==null?"":momentumPairValue(r)>=0?"pos":"neg"}">${momentumPair(r)}</td><td class="${r.resultPips==null?"":r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit==null?"–":r.hit?"Yes":"No"}</td></tr>`
-    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${esc(r.targetDate)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td class="${momentumPairValue(r)==null?"":momentumPairValue(r)>=0?"pos":"neg"}">${momentumPair(r)}</td><td>${r.confidence==null?"–":esc(r.confidence)+" %"}</td><td>${r.score==null?"–":esc(r.score)}</td></tr>`
+    ?`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td class="${momentumPairValue(r)==null?"":momentumPairValue(r)>=0?"pos":"neg"}">${momentumPair(r)}</td><td class="${r.resultPips==null?"":r.resultPips>=0?"pos":"neg"}">${r.resultPips>0?"+":""}${fmt(r.resultPips,1)}</td><td>${r.hit==null?"–":r.hit?"Yes":"No"}</td></tr>`
+    :`<tr><td>${esc(r.symbol)}</td><td>${esc(r.direction)}</td><td>${esc(r.createdAt)}</td><td>${fmt(r.entryPrice)}</td><td>${targetPips(r)}</td><td>${stopLossPips(r)}</td><td class="${cotPairValue(r)==null?"":cotPairValue(r)>=0?"pos":"neg"}">${cotPair(r)}</td><td class="${momentumPairValue(r)==null?"":momentumPairValue(r)>=0?"pos":"neg"}">${momentumPair(r)}</td><td>${r.confidence==null?"–":esc(r.confidence)+" %"}</td><td>${r.score==null?"–":esc(r.score)}</td></tr>`
   ).join("")||`<tr><td colspan="${head.length}">No forecasts for this filter.</td></tr>`;
   el.innerHTML="<tr>"+head.map((h,i)=>{
     const sorted=state.key===keys[i];
