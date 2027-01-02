@@ -50,8 +50,6 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
     <div class="card kpi"><span>Total result (pips)</span><b id="kPips">–</b></div>
     <div class="card kpi"><span>Closed</span><b id="kClosed">–</b></div>
   </section>
-
-  <section class="card"><h2>Cumulative result (pips)</h2><canvas id="chart" width="1000" height="440" role="img" aria-label="Line chart of cumulative result in pips"></canvas></section>
   <section class="card"><h2>Hit rate by symbol</h2><div id="bars"></div></section>
   <section class="card"><h2>COT positioning (non-commercial)</h2><p class="sub" id="cotMeta">loading…</p><div class="wrap"><table id="cot"></table></div></section>
   <section class="card"><h2>Active forecasts</h2><div class="wrap"><table id="active"></table></div></section>
@@ -131,18 +129,6 @@ function table(el,rows,closed){
     render();
   }));
 }
-function chart(rows){
-  const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
-  const pts=[];let sum=0;rows.filter(r=>r.resultPips!=null).sort((a,b)=>String(a.targetDate??"").localeCompare(String(b.targetDate??"")))
-    .forEach(r=>{sum+=r.resultPips;pts.push(sum)});
-  if(!pts.length)return;
-  const min=Math.min(0,...pts),max=Math.max(0,...pts),pad=40,W=c.width-2*pad,H=c.height-2*pad;
-  const px=i=>pad+(pts.length===1?W/2:i*W/(pts.length-1)), py=v=>pad+H-(v-min)/(max-min||1)*H;
-  x.strokeStyle="#24314a";x.beginPath();x.moveTo(pad,py(0));x.lineTo(c.width-pad,py(0));x.stroke();
-  x.strokeStyle="#38bdf8";x.lineWidth=3;x.beginPath();
-  pts.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.stroke();
-  x.fillStyle="#38bdf8";pts.forEach((v,i)=>{x.beginPath();x.arc(px(i),py(v),5,0,7);x.fill()});
-}
 function render(){
   const s=$("symbol").value,d=$("direction").value;
   const rows=all.filter(r=>(!s||r.symbol===s)&&(!d||r.direction===d));
@@ -156,7 +142,7 @@ function render(){
   const pips=withResult.reduce((a,r)=>a+r.resultPips,0);
   $("kPips").textContent=withResult.length?(pips>0?"+":"")+fmt(pips,0):"–";
   topCotSymbol=active.reduce((best,r)=>{const v=cotPairValue(r);return v!=null&&(best==null||Math.abs(v)>Math.abs(cotPairValue(best)))?r:best},null)?.symbol??null;
-  table($("active"),active,false);table($("closed"),closed,true);chart(closed);
+  table($("active"),active,false);table($("closed"),closed,true);
   const by={};scored.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
   $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
     const p=Math.round(v.h/v.n*100);
