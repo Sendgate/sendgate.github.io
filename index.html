@@ -50,7 +50,6 @@ canvas{width:100%;height:220px;display:block}footer{color:var(--muted);font-size
     <div class="card kpi"><span>Total result (pips)</span><b id="kPips">–</b></div>
     <div class="card kpi"><span>Closed</span><b id="kClosed">–</b></div>
   </section>
-  <section class="card"><h2>Hit rate by symbol</h2><div id="bars"></div></section>
   <section class="card"><h2>COT positioning (non-commercial)</h2><p class="sub" id="cotMeta">loading…</p><div class="wrap"><table id="cot"></table></div></section>
   <section class="card"><h2>Active forecasts</h2><div class="wrap"><table id="active"></table></div></section>
   <section class="card"><h2>Closed forecasts</h2><div class="wrap"><table id="closed"></table></div></section>
@@ -143,11 +142,6 @@ function render(){
   $("kPips").textContent=withResult.length?(pips>0?"+":"")+fmt(pips,0):"–";
   topCotSymbol=active.reduce((best,r)=>{const v=cotPairValue(r);return v!=null&&(best==null||Math.abs(v)>Math.abs(cotPairValue(best)))?r:best},null)?.symbol??null;
   table($("active"),active,false);table($("closed"),closed,true);
-  const by={};scored.forEach(r=>{(by[r.symbol]??={n:0,h:0});by[r.symbol].n++;if(r.hit)by[r.symbol].h++});
-  $("bars").innerHTML=Object.entries(by).map(([sym,v])=>{
-    const p=Math.round(v.h/v.n*100);
-    return `<div class="bar-row"><span>${esc(sym)}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p} %</span></div>`;
-  }).join("")||"<p>No closed forecasts yet.</p>";
 }
 fetch("forecasts.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
  .then(data=>{
