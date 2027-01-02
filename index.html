@@ -104,8 +104,8 @@ const momentumPairValue=r=>{
 const momentumPair=r=>{const v=momentumPairValue(r);return v==null?"–":(v>0?"+":"")+fmt(v,1)};
 const sortState={active:{key:"symbol",dir:1},closed:{key:"symbol",dir:1}};
 function table(el,rows,closed){
-  const head=closed?["Symbol","Direction","Created","Entry","Target (pips)","COT","Momentum (pp)","Result","Hit"]
-                   :["Symbol","Direction","Created","Entry","Target (pips)","Stop-loss (pips)","COT","Momentum (pp)","Confidence","Score"];
+  const head=closed?["Symbol","Direction","Created","Entry","Target","COT","Momentum (pp)","Result","Hit"]
+                   :["Symbol","Direction","Created","Entry","Target","Stop-loss","COT","Momentum (pp)","Confidence","Score"];
   const keys=closed?["symbol","direction","createdAt","entryPrice","targetPips","cotPair","momentumPair","resultPips","hit"]
                    :["symbol","direction","createdAt","entryPrice","targetPips","stopLossPips","cotPair","momentumPair","confidence","score"];
   const state=sortState[el.id];
